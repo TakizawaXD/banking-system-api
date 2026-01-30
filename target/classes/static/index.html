@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking Core System</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏦</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Login Form -->
+        <div id="login-container" class="container fade-in">
+            <div class="card">
+                <div class="header">
+                    <h1>🏦 NeoBank</h1>
+                    <p>Banca digital segura</p>
+                </div>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label>Usuario</label>
+                        <input type="text" id="username" placeholder="juan.perez" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                    <p class="error-msg" id="login-error"></p>
+                </form>
+                <div class="register-link">
+                    <p>¿No tienes cuenta? <a href="#" onclick="showRegister()">Regístrate aquí</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-container" class="container hidden">
+            <div class="card">
+                <div class="header">
+                    <h1>📝 Registro</h1>
+                    <p>Únete a NeoBank</p>
+                </div>
+                <form id="register-form">
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" id="reg-username" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="reg-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Crear Cuenta</button>
+                    <p class="error-msg" id="reg-error"></p>
+                </form>
+                <div class="register-link">
+                    <p>¿Ya tienes cuenta? <a href="#" onclick="showLogin()">Inicia sesión</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard-container" class="dashboard hidden">
+            <nav class="navbar">
+                <span class="logo">🏦 NeoBank Core</span>
+                <div class="user-info">
+                    <span id="user-display">Usuario</span>
+                    <button onclick="logout()" class="btn-secondary">Salir</button>
+                </div>
+            </nav>
+
+            <main class="main-content">
+                <!-- Balance Section -->
+                <section class="balance-card">
+                    <h2>Balance Total</h2>
+                    <div class="balance-amount" id="balance-display">$ --.--</div>
+                    <div class="account-number">Cuenta: <span id="account-id">....</span></div>
+                    <button onclick="createAccount()" id="create-acc-btn" class="btn-sm hidden">Abrir Cuenta
+                        Principal</button>
+                </section>
+
+                <!-- Actions Grid -->
+                <div class="actions-grid">
+                    <div class="action-card">
+                        <h3>💸 Transferir</h3>
+                        <form id="transfer-form">
+                            <input type="number" id="trans-dest" placeholder="ID Cuenta Destino" required>
+                            <input type="number" id="trans-amount" placeholder="Monto" required>
+                            <button type="submit" class="btn-action">Enviar</button>
+                        </form>
+                    </div>
+                    <div class="action-card">
+                        <h3>💰 Depósito</h3>
+                        <form id="deposit-form">
+                            <input type="number" id="dep-amount" placeholder="Monto" required>
+                            <button type="submit" class="btn-action">Depositar</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Transaction History -->
+                <section class="history-section">
+                    <h3>Últimos Movimientos</h3>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tipo</th>
+                                    <th>Monto</th>
+                                    <th>Fecha</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tx-history">
+                                <tr>
+                                    <td colspan="4">Cargando...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
